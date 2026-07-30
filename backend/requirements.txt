@@ -1,0 +1,35 @@
+# ============================================
+# RAG知识库问答系统 - 后端依赖
+# ============================================
+# 使用 >= 而不是 == 是为了兼容 Python 3.13
+
+# --- Web框架 ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# --- 文件上传处理 ---
+python-multipart>=0.0.9
+PyPDF2>=3.0.0
+
+# --- AI核心库 ---
+langchain>=0.3.27
+langchain-community>=0.3.27
+langchain-text-splitters>=0.3.0
+
+# --- 向量数据库 ---
+chromadb>=0.5.5
+
+# --- Embedding模型 ---
+sentence-transformers>=3.0.0
+
+# --- LLM调用 ---
+openai>=1.45.0
+
+# --- 数据模型 ---
+pydantic>=2.8.0
+
+# --- 环境变量管理 ---
+python-dotenv>=1.0.0
+
+# --- 跨域处理 ---
+starlette>=0.38.0

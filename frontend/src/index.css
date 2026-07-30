@@ -1,0 +1,328 @@
+/**
+ * index.css — 全局样式 + 聊天界面样式
+ *
+ * ────────────────────────────────────────────────────────────
+ * 【CSS 命名规则】
+ *   采用 BEM 风格（Block__Element--Modifier）：
+ *   .chat-page              ← 块（Block）：聊天页面
+ *   .message-bubble         ← 元素（Element）：消息气泡
+ *   .bubble--user           ← 修饰符（Modifier）：用户气泡（蓝色）
+ *   .bubble--ai             ← 修饰符（Modifier）：AI气泡（灰色）
+ *
+ *   好处：一眼看出样式之间的关系，不会搞混。
+ * ────────────────────────────────────────────────────────────
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   全局重置
+   ═══════════════════════════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #f5f5f5;
+  color: #333;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   聊天页面 — 整体布局
+   ═══════════════════════════════════════════════════════════ */
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   顶部标题栏
+   ═══════════════════════════════════════════════════════════ */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.chat-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.header-status {
+  font-size: 13px;
+}
+
+.status-checking {
+  color: #faad14;
+}
+
+.status-online {
+  color: #52c41a;
+}
+
+.status-offline {
+  color: #ff4d4f;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   消息列表区域
+   ═══════════════════════════════════════════════════════════ */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── 空状态（还没发消息时）── */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.example-questions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.example-questions span {
+  font-size: 13px;
+  color: #999;
+}
+
+.example-questions button {
+  padding: 6px 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  background: #fff;
+  color: #1677ff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.example-questions button:hover {
+  border-color: #1677ff;
+  background: #e6f4ff;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   单条消息行（头像 + 气泡）
+   ═══════════════════════════════════════════════════════════ */
+.message-row {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+}
+
+/* 用户消息靠右 */
+.message-row--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* AI 消息靠左 */
+.message-row--ai {
+  align-self: flex-start;
+}
+
+/* ── 头像 ── */
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   消息气泡
+   ═══════════════════════════════════════════════════════════ */
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* 用户气泡：蓝色 */
+.bubble--user {
+  background: #1677ff;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* AI 气泡：灰色 */
+.bubble--ai {
+  background: #f5f5f5;
+  color: #333;
+  border-bottom-left-radius: 4px;
+}
+
+/* ── 消息文字 ── */
+.message-text {
+  white-space: pre-wrap;  /* 保留换行符 */
+}
+
+/* ── 来源标注（AI 回答底下的小字）── */
+.message-source {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  color: #999;
+}
+
+.source-score {
+  margin-left: 8px;
+  color: #1677ff;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   加载动画
+   ═══════════════════════════════════════════════════════════ */
+.loading-bubble {
+  opacity: 0.7;
+}
+
+.dot-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1677ff;
+  margin-right: 8px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   错误提示
+   ═══════════════════════════════════════════════════════════ */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  border-radius: 8px;
+  color: #ff4d4f;
+  font-size: 13px;
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   底部输入区域
+   ═══════════════════════════════════════════════════════════ */
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #e8e8e8;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.chat-input:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+
+.chat-input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.send-button {
+  padding: 10px 24px;
+  background: #1677ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #4096ff;
+}
+
+.send-button:disabled {
+  background: #d9d9d9;
+  cursor: not-allowed;
+}

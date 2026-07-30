@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe services/embedding_service.py)",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe services/vector_store.py)",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe demo_complete_flow.py)",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe demo_complete_flow.py 2>&1 | Select-Object -Last 50)",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe -c \"from routes.chat import router; print\\('✅ chat 路由导入成功'\\); print\\('   接口:', [r.path for r in router.routes]\\)\")",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe -c \"from main import app; print\\('✅ main.py 加载成功'\\); print\\('   已注册路由:'\\); [print\\(f'   {r.methods} {r.path}'\\) for r in app.routes]\")",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\backend ; $env:PYTHONPATH = \"E:\\\\agent\\\\Chat_Rag\\\\backend\" ; .\\\\venv\\\\Scripts\\\\python.exe test_api.py --seed)",
+      "PowerShell(Start-Sleep -Seconds 5 ; try { $r = Invoke-WebRequest -Uri \"http://localhost:8000/\" -UseBasicParsing -TimeoutSec 5 ; Write-Output \"后端状态: $\\($r.StatusCode\\)\" ; Write-Output $r.Content } catch { Write-Output \"后端未就绪: $_\" })",
+      "PowerShell(Start-Sleep -Seconds 12 ; try { $r = Invoke-WebRequest -Uri \"http://localhost:8000/health\" -UseBasicParsing -TimeoutSec 5 ; Write-Output \"✅ 后端已就绪: $\\($r.Content\\)\" } catch { Write-Output \"后端未启动，请手动运行: cd backend ; python main.py\" })",
+      "PowerShell(Start-Sleep -Seconds 5 ; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173\" -UseBasicParsing -TimeoutSec 5 ; Write-Output \"✅ 前端已就绪: $\\($r.StatusCode\\)\" } catch { Write-Output \"等待前端启动...\" })",
+      "PowerShell(cd E:\\\\agent\\\\Chat_Rag\\\\frontend ; $npmPath = \\(Get-Command npm\\).Source ; Write-Output \"npm路径: $npmPath\" ; Start-Process -NoNewWindow -FilePath $npmPath -ArgumentList \"run dev\" ; Start-Sleep -Seconds 5 ; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173\" -UseBasicParsing -TimeoutSec 5 ; Write-Output \"✅ 前端已就绪: $\\($r.StatusCode\\)\" } catch { Write-Output \"等待中...\" })",
+      "PowerShell($body = '{\"question\":\"公司年假怎么算？\"}' ; try { $r = Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/chat\" -Method POST -ContentType \"application/json\" -Body $body -UseBasicParsing -TimeoutSec 120 ; $data = $r.Content | ConvertFrom-Json ; Write-Output \"✅ POST /api/v1/chat 成功\" ; Write-Output \"问题: $\\($data.question\\)\" ; Write-Output \"答案前150字: $\\($data.answer.Substring\\(0, [Math]::Min\\(150, $data.answer.Length\\)\\)\\)\" ; Write-Output \"来源数: $\\($data.sources.Count\\)\" ; Write-Output \"Top-1: $\\($data.sources[0].source\\) 第$\\($data.sources[0].page\\)页 相似度$\\($data.sources[0].score\\)\" } catch { Write-Output \"❌ 失败: $_\" })"
+    ]
+  }
+}
